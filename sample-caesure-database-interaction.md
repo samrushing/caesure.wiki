@@ -1,4 +1,5 @@
 
+```python
     [sam@gin ~]$ lpython -m caesure.block_db
     reading metadata...done 0.99 secs (last_block=341126)
     reading block headers...starting at pos 30177522756...(341126)done. scanned 1 blocks in 0.00 secs
@@ -63,3 +64,4 @@
       1 0.00009326 ['OP_HASH160', '0x5bf03958766b1214732e38bd9da7b34a843abf43', 'OP_EQUAL']
     lock_time: 0
     >>>
+```
