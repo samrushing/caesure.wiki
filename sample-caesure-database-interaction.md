@@ -1,11 +1,8 @@
 
-Basic interfaction with blocks and transactions:
+Basic interaction with blocks and transactions:
 
 ```python
-[sam@gin ~]$ lpython -m caesure.block_db
-reading metadata...done 0.99 secs (last_block=341126)
-reading block headers...starting at pos 30177522756...(341126)done. scanned 1 blocks in 0.00 secs
-[sam@gin ~]$ lpython -i -m caesure.block_db
+$ python -i -m caesure.block_db
 reading metadata...done 1.02 secs (last_block=341126)
 reading block headers...starting at pos 30177522756...(341126)done. scanned 1 blocks in 0.00 secs
 >>> db
