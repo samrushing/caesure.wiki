@@ -1,4 +1,6 @@
 
+Basic interfaction with blocks and transactions:
+
 ```python
     [sam@gin ~]$ lpython -m caesure.block_db
     reading metadata...done 0.99 secs (last_block=341126)
@@ -63,5 +65,21 @@
       0 0.00040000 ['OP_DUP', 'OP_HASH160', '0xd31877d11a4287fe5fcdb7a699f1b30aa9903b54', 'OP_EQUALVERIFY', 'OP_CHECKSIG']
       1 0.00009326 ['OP_HASH160', '0x5bf03958766b1214732e38bd9da7b34a843abf43', 'OP_EQUAL']
     lock_time: 0
+```
+
+Simple analysis - count the number of OP_CHECKSIGs in all the outputs from block ``b1``
+
+
+```python
+    >>>
+    >>> n = 0
+    >>> for tx in b1.transactions:
+    ...   for out in tx.outputs:
+    ...     for op in pprint_script (parse_script (out[1])):
+    ...       if op == 'OP_CHECKSIG':
+    ...         n += 1
+    ...
+    >>> n
+    1004
     >>>
 ```
