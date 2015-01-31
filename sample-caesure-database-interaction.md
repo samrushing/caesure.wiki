@@ -83,3 +83,42 @@ Simple analysis - count the number of OP_CHECKSIGs in all the outputs from block
     1004
     >>>
 ```
+
+Count unusual txns in the last 1000 blocks:
+
+
+```python
+    from caesure.webadmin import is_pubkey_tx, is_p2sh_tx, is_multi_tx, is_normal_tx
+    
+    def usual (tx):
+        for kind in is_normal_tx, is_pubkey_tx, is_p2sh_tx, is_multi_tx:
+            if kind (tx):
+                return True
+        return False
+    
+    def strange (b):
+        r = []
+        for i in range (1000):
+            b = db[b.prev_block]
+            for tx in b.transactions:
+                for val, oscript in tx.outputs:
+                    if not usual (parse_script (oscript)):
+                        r.append (tx)
+        return r
+    
+    r = strange (b)
+    >>> len(r)
+    765
+    >>> r[0].dump()
+    hash: f021485218ff33a6cac545952b6af01f4bb584248d51abff2238e17f358615fe
+    inputs: 1
+    0 ce2271c3dfe01aa3d3e1d14a40ef4924b9607e7fe1ec6e259969dbd721380f7a:1 ['0x30440220309ad1f7191cf91f1f9fcadc2eb6c850513eab35a09b9a5526226d00c90e6d69022032a1e649dc83440891768cbd94bb07d26ba4e4574c09381e23747cf33a530a7901', '0x03ad21a2ced244adb67fa4dd279a89405e3d5d98e85b2bafba94b030217b489d2b'] 4294967295
+    3 outputs
+      0 0.00020000 ['OP_DUP', 'OP_HASH160', '0xa589e3f7ec7ccc4a3b952c455c10636ba9529f8f', 'OP_EQUALVERIFY', 'OP_CHECKSIG']
+      1 0.35231000 ['OP_DUP', 'OP_HASH160', '0xb1f5804537b52eb8c04fe45c976a9962e554e466', 'OP_EQUALVERIFY', 'OP_CHECKSIG']
+      2 0.00000000 ['OP_RETURN', '0x53504b7442a8fd0458de00108fe803']
+    lock_time: 0
+    >>>
+```
+
+In this case it only catches txns with OP_RETURN in them.  If I add a filter for OP_RETURN, I get 0 strange txns.
